@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda de Contactos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Agenda de Contactos</h1>
+
+    <section class="panel">
+      <h2>Registrar / Editar contacto</h2>
+      <form id="contactForm">
+        <div class="grid">
+          <label>
+            Nombre
+            <input type="text" id="nombre" required maxlength="100" />
+          </label>
+          <label>
+            Dirección
+            <input type="text" id="direccion" required maxlength="150" />
+          </label>
+          <label>
+            Teléfono
+            <input type="tel" id="telefono" required pattern="[0-9]+" maxlength="14" />
+          </label>
+          <label>
+            Correo
+            <input type="email" id="correo" required maxlength="100" />
+          </label>
+          <label>
+            URL de fotografía
+            <input type="url" id="urlFoto" placeholder="https://..." />
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="submitButton">Agregar contacto</button>
+          <button type="reset" id="resetButton">Limpiar formulario</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Buscar y filtrar</h2>
+      <div class="grid-search">
+        <label>
+          Filtrar por nombre
+          <input type="text" id="filterName" placeholder="Buscar nombre..." />
+        </label>
+        <label>
+          Buscar en cualquier campo
+          <input type="text" id="searchAny" placeholder="Nombre, dirección, teléfono, correo" />
+        </label>
+        <label>
+          Ordenar
+          <select id="sortOrder">
+            <option value="none">Sin orden</option>
+            <option value="asc">Alfabético A-Z</option>
+            <option value="desc">Alfabético Z-A</option>
+          </select>
+        </label>
+      </div>
+      <div class="extra-actions">
+        <button id="clearAgenda">Limpiar agenda</button>
+        <button id="exportJson">Exportar en JSON</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Contactos registrados (<span id="contactCount">0</span>)</h2>
+      <div id="contactsContainer" class="cards"></div>
+    </section>
+
+    <div id="mensaje" class="mensaje" aria-live="polite"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
