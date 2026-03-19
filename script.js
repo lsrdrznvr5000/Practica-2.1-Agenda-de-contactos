@@ -11,6 +11,9 @@ const urlFotoInput = document.getElementById("urlFoto");
 const submitButton = document.getElementById("submitButton");
 
 const filterNameInput = document.getElementById("filterName");
+const filterDireccionInput = document.getElementById("filterDireccion");
+const filterTelefonoInput = document.getElementById("filterTelefono");
+const filterCorreoInput = document.getElementById("filterCorreo");
 const searchAnyInput = document.getElementById("searchAny");
 const sortOrderSelect = document.getElementById("sortOrder");
 
@@ -42,10 +45,25 @@ function renderContacts() {
   let filtered = [...contactos];
 
   const filterName = normalizeText(filterNameInput.value);
+  const filterDireccion = normalizeText(filterDireccionInput.value);
+  const filterTelefono = normalizeText(filterTelefonoInput.value);
+  const filterCorreo = normalizeText(filterCorreoInput.value);
   const searchAny = normalizeText(searchAnyInput.value);
 
   if (filterName) {
     filtered = filtered.filter(c => normalizeText(c.nombre).includes(filterName));
+  }
+
+  if (filterDireccion) {
+    filtered = filtered.filter(c => normalizeText(c.direccion).includes(filterDireccion));
+  }
+
+  if (filterTelefono) {
+    filtered = filtered.filter(c => normalizeText(c.telefono).includes(filterTelefono));
+  }
+
+  if (filterCorreo) {
+    filtered = filtered.filter(c => normalizeText(c.correo).includes(filterCorreo));
   }
 
   if (searchAny) {
@@ -204,6 +222,9 @@ contactsContainer.addEventListener("click", e => {
 });
 
 filterNameInput.addEventListener("input", renderContacts);
+filterDireccionInput.addEventListener("input", renderContacts);
+filterTelefonoInput.addEventListener("input", renderContacts);
+filterCorreoInput.addEventListener("input", renderContacts);
 searchAnyInput.addEventListener("input", renderContacts);
 sortOrderSelect.addEventListener("change", renderContacts);
 
